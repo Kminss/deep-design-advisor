@@ -6,13 +6,15 @@ Most rework does not come from bad code. It comes from decisions made early with
 
 ## What it does
 
-1. **Context first.** Asks what it needs to judge (the real problem, scale, who operates it) — one question at a time, each with a recommended answer. It reads your codebase instead of asking what the code can tell it.
-2. **Blind-spot audit.** Looks through business, user flow, operations, data, technical, regulation, and "XY problem" lenses. Each finding is rated by how hard it is to reverse and how likely it is, and explained as a concrete scenario.
+1. **Context first.** Asks only what blocks judgment (the real problem, scale, who operates it), each question with a recommended answer. It reads your codebase instead of asking what the code can tell it, and treats what your plan says about the existing system as claims to check.
+2. **Risk review.** Its own pass first — worst realistic outcome, trust boundaries, places where two parts can disagree, what is hard to change later, business and operations, a simpler path — then the matching domain checklist to catch gaps.
 3. **Evidence.** Checks the facts that matter against official docs and primary sources, with links. Unconfirmed facts are marked as such; legal and tax questions are flagged for a professional.
-4. **Options.** Two or three real alternatives in a comparison table, with one recommendation — or a single path when there is only one.
-5. **Decision and ADR.** Asks only the questions that change the design. When a decision is hard to reverse, surprising without context, and had a real rejected alternative, it drafts an Architecture Decision Record and saves it after you confirm.
+4. **A short report.** A verdict, at most five risks ranked by the cost of discovering them late (each as a concrete scenario with the change to make), options only where there is a real choice, and at most three decision questions — tagged with who decides on team projects.
+5. **Decision and ADR.** When a decision is hard to reverse, surprising without context, and had a real rejected alternative, it drafts an Architecture Decision Record and saves it after you confirm.
 
 It does not write implementation code until you say so. If there is nothing wrong with your plan, it says that.
+
+**What to expect.** In a small blind comparison (four real plans, one run each, scored against what later had to change), it found about as many of those issues as the same model without the skill — not more. Where it helped was the shape of the result: shorter, ranked by cost, ready to decide on, and recorded as ADRs.
 
 Domain checklists are loaded only when relevant: commerce, auth and permissions, notifications, data and privacy, data collection and analytics, AI features, mobile apps, and monetization. Region-specific rules live in separate regulation packs.
 
