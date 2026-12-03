@@ -41,7 +41,10 @@ Describe what you plan to build and ask for a review:
 - "Should we use WebSockets or SSE for notifications?"
 - Share a design doc: "Here's the spec for the new reporting dashboard. Anything I've overlooked?"
 
-Or call it directly with `/deep-design-advisor`.
+Or call it directly. The name depends on how you installed it:
+
+- Plugin: `/deep-design-advisor:deep-design-advisor` (plugin skills are namespaced as `plugin:skill`)
+- Plain skill: `/deep-design-advisor`
 
 It replies in the language you write in.
 
