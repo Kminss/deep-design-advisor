@@ -1,0 +1,16 @@
+{
+  "name": "deep-design-advisor",
+  "owner": { "name": "Kminss" },
+  "metadata": {
+    "description": "deep-design-advisor — /plugin marketplace add Kminss/deep-design-advisor"
+  },
+  "plugins": [
+    {
+      "name": "deep-design-advisor",
+      "source": "./",
+      "description": "Reviews feature and service plans before implementation: blind spots, hidden assumptions, expensive-to-reverse decisions, and ADRs.",
+      "category": "productivity",
+      "keywords": ["design-review", "architecture", "adr", "planning"]
+    }
+  ]
+}

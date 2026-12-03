@@ -1,0 +1,8 @@
+{
+  "name": "deep-design-advisor",
+  "version": "0.1.0",
+  "description": "A design-review partner for Claude Code: before you build, it surfaces blind spots, hidden assumptions, and decisions that are expensive to change later, then records what you decided as ADRs.",
+  "repository": "https://github.com/Kminss/deep-design-advisor",
+  "license": "MIT",
+  "keywords": ["design-review", "architecture", "adr", "planning", "blind-spots", "product"]
+}
