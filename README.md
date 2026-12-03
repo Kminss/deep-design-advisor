@@ -25,7 +25,15 @@ Domain checklists are loaded only when relevant: commerce, auth and permissions,
 /plugin install deep-design-advisor@deep-design-advisor
 ```
 
-**As a plain skill** — copy or symlink the skill folder into your skills directory:
+**As a plain skill with the [skills CLI](https://github.com/vercel-labs/skills)** — installs only the skill folder:
+
+```bash
+npx skills add Kminss/deep-design-advisor -a claude-code
+```
+
+This installs into the current project (`./.claude/skills/`). Add `-g` to install for your user instead.
+
+**As a plain skill, manually** — copy or symlink the skill folder into your skills directory:
 
 ```bash
 git clone https://github.com/Kminss/deep-design-advisor.git
