@@ -28,7 +28,11 @@ Check the user's and the project's instructions (`CLAUDE.md`, `AGENTS.md`, a rep
 
 ## 2. Find the risks
 
-**First, your own pass — no checklist yet.** Ask:
+Two passes that do not see each other, then one merge. Structure and checklists anchor attention, so the open-ended pass runs separately and first.
+
+**A. Independent pass.** Start a subagent (in the background, if possible) with the prompt in [references/independent-pass.md](references/independent-pass.md), the user's request, the plan, and where the code is. Give it nothing else: no hypotheses, no findings of yours, no checklist. Without subagents, run that prompt yourself first and write down its full candidate list before reading anything below.
+
+**B. Your own pass — no checklist yet.** Ask:
 
 - What is the worst realistic outcome if this ships as written, and who or what can trigger it: a user, an attacker, a retry, a second server, a step that fails halfway?
 - Where does it cross a trust boundary (untrusted input, credentials, permissions, code or content from outside)? Trace what an untrusted party can make it do.
@@ -37,7 +41,7 @@ Check the user's and the project's instructions (`CLAUDE.md`, `AGENTS.md`, a rep
 - Business and operations: can the unit you sell, bill, or measure be expressed in the current structure? Who absorbs the support load and manual work? What happens to existing users when a policy changes?
 - Is there a much simpler way to reach the real goal?
 
-**Then check for gaps** with the domain checklist that matches, if any. Read only that file. Add only items that apply; never paste the checklist.
+Then check for gaps with the domain checklist that matches, if any. Read only that file. Add only items that apply; never paste the checklist.
 
 | Area | File |
 | :--- | :--- |
@@ -51,6 +55,12 @@ Check the user's and the project's instructions (`CLAUDE.md`, `AGENTS.md`, a rep
 | Revenue model (ads, in-app products, pricing, registering a business) | [references/monetization.md](references/monetization.md) |
 
 If the user's region is known and `references/regulations/<region>.md` exists, read it too. If no pack exists, say regional regulation was not checked. Pack items are summaries; confirm any that affect the decision against the primary source. See [references/regulations/README.md](references/regulations/README.md).
+
+**C. Merge, then rank.**
+- Pool every candidate from A and B. Two candidates are the same only if the failure mechanism and its trigger are the same.
+- Drop a candidate only when the code or a primary source disproves it. Not fitting a lens or a checklist is not a reason. Keep unverifiable ones, marked **unverified**.
+- A premise about the existing system that turns out false is among the most expensive kinds of miss; rank it near the top.
+- Outside the top 5, keep at most 10 for "Also noted", most expensive first. Fold the rest into one line with their count and an offer to list them. Nothing disappears silently, but a long tail hides what to do.
 
 **Rank** by the expected cost of discovering it late: how hard it is to reverse × how likely it is. Weigh security and data-integrity failures by their worst case, not their average. Anything the user asked about — or, for a broad "what am I missing?", the decisions the plan itself lists — must be addressed.
 
@@ -68,7 +78,7 @@ Use this shape and nothing else:
 2. **Top risks** — at most 5, most expensive first. Each: the scenario (situation → what happens → what it costs), hard to reverse H/M/L, likelihood H/M/L, and the concrete change to the plan.
 3. **Options** — only where a top risk has more than one real fix: a short table (approach, what it resolves, remaining risk, effort, cost to change later) and one recommendation with a one-line reason.
 4. **Decisions needed** — at most 3 questions whose answer changes the design, each with a recommended answer. For team projects, tag who decides (me / team / product / legal) and, if the user cannot decide alone, whom to ask.
-5. **Also noted** — lower-priority items, one line each.
+5. **Also noted** — at most 10 lower-priority items, one line each, then "N more on request" if any were folded.
 
 Leave out: glossaries, methodology notes, restating the plan, ADR drafts (they come after a decision), logs of missed cases.
 
